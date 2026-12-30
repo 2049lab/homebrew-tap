@@ -22,7 +22,7 @@ cask "personos" do
     end
   end
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
   depends_on arch: :arm64
 
   app "PersonOS.app"
@@ -30,7 +30,7 @@ cask "personos" do
   caveats <<~EOS
     Set up Touch ID before opening PersonOS. The Mac interface is in Simplified Chinese.
     Back up your library before upgrading from another preview or a development build.
-    Chrome extension and setup instructions:
+    Chrome extension and setup instructions
       https://github.com/2049lab/PersonOS/releases/tag/v#{version}
   EOS
 end
