@@ -8,18 +8,9 @@ cask "personos" do
   homepage "https://github.com/2049lab/PersonOS"
 
   livecheck do
-    url :url
-    regex(/^v?(\d+\.\d+\.\d+(?:-(?:preview|beta|rc)\.\d+)?)$/i)
-    strategy :github_releases do |json, regex|
-      json.filter_map do |release|
-        next if release["draft"]
-
-        version = release["tag_name"]&.match(regex)&.[](1)
-        next unless version && release["assets"]&.any? { |asset| asset["name"] == "PersonOS-#{version}-arm64.dmg" }
-
-        version
-      end
-    end
+    url "https://raw.githubusercontent.com/2049lab/PersonOS/main/docs/releases/current.toml"
+    regex(/^tag\s*=\s*["']v(\d+\.\d+\.\d+(?:-(?:preview|beta|rc)\.\d+)?)["']/i)
+    strategy :page_match
   end
 
   depends_on macos: :tahoe
