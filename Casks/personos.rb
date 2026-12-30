@@ -13,8 +13,8 @@ cask "personos" do
     strategy :page_match
   end
 
-  depends_on macos: :tahoe
   depends_on arch: :arm64
+  depends_on macos: :tahoe
 
   app "PersonOS.app"
 
